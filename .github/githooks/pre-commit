@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+# Collect all the staged files (Added, Copied, Modified or Renamed)
+FILES=$(git diff --cached --name-only --diff-filter=ACMR)
+
+# Staged files found => run spotless:check
+if [[ -n "${FILES}" ]]; then
+  # You can target specific files with -DspotlessFiles passing a comma-separated list of file patterns
+  # https://github.com/diffplug/spotless/blob/main/plugin-maven/README.md#can-i-apply-spotless-to-specific-files
+  FILES_CSV=$(echo "$FILES" | paste -sd, -)
+
+  # Run spotless:check on staged files
+  mvn com.diffplug.spotless:spotless-maven-plugin:check -DspotlessFiles="${FILES_CSV}"
+fi
