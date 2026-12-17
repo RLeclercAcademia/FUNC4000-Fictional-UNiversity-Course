@@ -1,0 +1,10 @@
+# Normalization of text files in LF.
+* text=auto eol=lf
+
+# Normalization of image files in binary.
+*.pdf binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
