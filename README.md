@@ -8,7 +8,6 @@
   <h1>
     FUNC4000-Fictional-UNiversity-Course
   </h1>
-  <hr>
   <p align="justify">
     Testing automatable documentation deployment for FUNC4000.
   </p>
@@ -17,7 +16,7 @@
 
 ## Table des matières <!-- omit from toc -->
 
-- [Contribuer à la documentation](#contribuer-a-la-documentation)
+- [Contribuer à la documentation](#contribuer-à-la-documentation)
 - [A](#a)
 - [B](#b)
 - [C](#c)
