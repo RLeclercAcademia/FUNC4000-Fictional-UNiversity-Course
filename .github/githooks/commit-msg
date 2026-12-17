@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+
+# https://dwmkerr.com/conventional-commits-and-semantic-versioning-for-java/
+
+# L'expression régulière qui représente un commit conventionnel
+conventional_commit_regexp="^(build|chore|ci|docs|feat|fix|perf|refactor|revert|style|test)(\([a-z \-]+\))?!?: .+$"
+
+# Extraire le fichier ou message du commit
+commit_message=$([ -f "$1" ] && cat "$1" || echo "$1")
+
+echo -e "[INFO] --- githooks:commit-msg ---\n"
+
+# Vérifie que Le message respecte la convention
+if [[ "$commit_message" =~ $conventional_commit_regexp ]]; then
+  echo -e "\e[32mcommit valide\e[0m"
+  echo ""
+  exit 0
+else
+  # Non respect, on affiche l'erreur et le format
+  echo -e "\e[31mcommit invalide\e[0m"
+  echo -e "\e[31m  $commit_message\e[0m"
+  echo -e ""
+  echo -e "\e[33mformat\e[0m"
+  echo -e "\e[33m  type(portée): sujet\e[0m"
+  echo ""
+  exit 1
+fi
