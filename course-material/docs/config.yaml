@@ -1,0 +1,6 @@
+title: "IFT4006"
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: "default"

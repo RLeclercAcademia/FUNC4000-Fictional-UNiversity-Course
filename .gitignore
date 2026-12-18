@@ -33,9 +33,6 @@ target/
 bin/
 build/
 
-# JavaDoc
-docs/
-
 # Environment
 .env
 
