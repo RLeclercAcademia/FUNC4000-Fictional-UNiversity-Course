@@ -1,9 +1,22 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{{ page.title | default: site.title }}</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      line-height: 1.6;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem;
+      color: #1f2328;
+    }
+    main a { color: #0969da; }
+    pre { overflow-x: auto; padding: 1rem; background: #f6f8fa; border-radius: 6px; }
+    .mermaid { margin: 1.5rem 0; text-align: center; }
+  </style>
 </head>
 <body>
   <main>
@@ -11,7 +24,7 @@
   </main>
 
   <script type="module">
-    import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@12/dist/mermaid.esm.min.mjs";
+    import mermaid from "[https://cdn.jsdelivr.net/npm/mermaid@12/dist/mermaid.esm.min.mjs](https://cdn.jsdelivr.net/npm/mermaid@12/dist/mermaid.esm.min.mjs)";
 
     document.querySelectorAll("pre > code.language-mermaid").forEach((codeEl) => {
       const pre = codeEl.parentElement;
