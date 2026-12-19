@@ -1,0 +1,9 @@
+title: "FUNC4000 - Fictional UNiversity Course"
+markdown: kramdown
+highlighter: rouge
+
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: "default"
