@@ -1,6 +1,6 @@
 ---
 layout: default
-title: "IFT4006"
+title: "FUNC4000"
 ---
 
 ## Table des matières
