@@ -27,27 +27,46 @@ Par exemple, le besoin d'un service de paiement (« *traiter un paiement par car
 
 Selon le **Principle of Stable Abstractions** (énoncé notamment par Robert C. Martin dans les principes SOLID) :
 
-$$\text{Stabilité d'un composant} \propto \frac{1}{\text{Facilité de modification}}$$
-
 Un élément est dit **stable** si beaucoup d'autres composants dépendent de lui. Plus un composant a de dépendants, plus il est coûteux et dangereux de le modifier, car toute modification risque de casser ce qui se trouve au-dessus.
 
-```txt
-       [ Client A ]      [ Client B ]      [ Client C ]
-            \                 |                 /
-             \                |                /
-              v               v               v
-            +-----------------------------------+
-            |     INTERFACE (Abstraction)       |  <-- TRÈS STABLE
-            |     "IPaymentProcessor"           |      (Beaucoup de dépendants)
-            +-----------------------------------+
-                              ^
-                              | (implémente)
-            +-----------------------------------+
-            |    IMPLÉMENTATION CONCRÈTE        |  <-- PEUT CHANGER SOUVENT
-            |    "StripePaymentProcessor"       |      (Aucun composant n'en dépend directement)
-            +-----------------------------------+
+```mermaid
+---
+config:
+  class:
+    hideEmptyMembersBox: true
+---
+classDiagram
+    direction TB
 
+    class Interface {
+        <<interface>>
+        Abstraction très stable: beaucoup de dépendants
+    }
+
+    class Implementation {
+      Peut changer souvent: aucun dépendant directe
+        
+    }
+
+    class ClassA {
+
+    }
+
+    class ClassB {
+      
+    }
+
+    class ClassC {
+      
+    }
+
+    Interface <|.. Implementation : implements
+    ClassA ..> Interface : depends on
+    ClassB ..> Interface : depends on
+    ClassC ..> Interface : depends on
 ```
+
+![abstraction_diagram](../assets/abstraction.png)
 
 1. **Si vos modules de haut niveau dépendent directement d'une classe concrète :**
 Chaque fois que l'implémentation change ou est remplacée, tout le code appelant risque de devoir être modifié ou réarrangé.
