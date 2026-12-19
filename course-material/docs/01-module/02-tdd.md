@@ -6,6 +6,7 @@ Le Test Driven Development(TDD)
 
 - [Qu'est-ce que le TDD?](#quest-ce-que-le-tdd)
 - [Comment réaliser un test unitaire en TDD?](#comment-réaliser-un-test-unitaire-en-tdd)
+- [Pattern Arrange-Act-Assert](#pattern-arrange-act-assert)
 - [Exemple de TDD avec une pile](#exemple-de-tdd-avec-une-pile)
 
 ## Qu'est-ce que le TDD?
@@ -41,6 +42,8 @@ Ainsi, le TDD nous impose un cycle de trois étapes typiques:​
 3. On réusine le code, ceci est la phase bleue! On met le code plus propre et on améliore le design du test.​​
 
 Finalement, on itère à travers ces 3 étapes jusqu’à ce que la tâche soit terminée.​
+
+## Pattern Arrange-Act-Assert
 
 Pour ce qui est d'écrire un test à proprement parler, un pattern populaire est celui du Arrange-Act-Assert(AAA), initialement suggéré par Bill Wake en 2001, puis reprise dans le livre populaire de Kent Beck, Test Driven Development By Exemple, en 2002. Essentiellement, le pattern suggère de structurer nos tests en suivant trois phases distinctes:
 

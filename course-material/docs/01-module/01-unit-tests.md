@@ -9,7 +9,7 @@ Les tests unitaires
   - [Les objetifs des tests unitaires](#les-objetifs-des-tests-unitaires)
   - [Comment réaliser un test unitaire?](#comment-réaliser-un-test-unitaire-en-test-driven-development)
   - [Les critères d'un test unitaire](#les-critères-dun-test-unitaire)
-  - [Conventions Given-When-Then et Arrange-Act-Assert](#conventions-given-when-then-et-arrange-act-assert)
+  - [Pattern Given-When-Then](#pattern-given-when-then)
 
 ## Les tests unitaires
 
@@ -81,9 +81,9 @@ Comment nomme-t-on un test? Il y a 3 sections au nom d’un test:​
 
 - Exemple: `func initialStateInputs _operation_shouldDoSomething();​`
 
-### Conventions Given-When-Then et Arrange-Act-Assert
+### Pattern Given-When-Then
 
-Une convention populaire pour le nommage des tests, initialement suggéré par Daniel Terhorst-North et Chris Matts en 2006 dans la méthodologie de Behavior-Driven Development(BDD),  est de nommer nos tests en fonction du groupe de clauses Given-When-Then. Given décrit une pré-condition, ou état initial, avant le test. When décrit une action effectuée. Then décrit la résultante de l'action prise dans la clause When. Ainsi, la signature d'un test fictif pourrait prendre la forme suivante:
+Une pattern populaire pour le nommage des tests, initialement suggéré par Daniel Terhorst-North et Chris Matts en 2006 dans la méthodologie de Behavior-Driven Development(BDD),  est de nommer nos tests en fonction du groupe de clauses Given-When-Then. Given décrit une pré-condition, ou état initial, avant le test. When décrit une action effectuée. Then décrit la résultante de l'action prise dans la clause When. Ainsi, la signature d'un test fictif pourrait prendre la forme suivante:
 
 ```Java
 @Test
