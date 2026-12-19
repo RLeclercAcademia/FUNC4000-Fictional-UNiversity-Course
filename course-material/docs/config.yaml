@@ -1,6 +1,0 @@
-title: "FUNC4000"
-defaults:
-  - scope:
-      path: ""
-    values:
-      layout: "default"

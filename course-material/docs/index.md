@@ -1,6 +1,6 @@
 ---
 layout: default
-title: "FUNC4000"
+title: "FUNC4000 - Fictional UNiversity Course"
 ---
 
 ## Table des matières
@@ -17,7 +17,7 @@ title: "FUNC4000"
 
 - [Module Overview](02-module/README.md)
 - [01 - OOP](02-module/01-oop.md)
-- [02 - Inversion des dépendances](02-module/02.dependency-inversion.md)
+- [02 - Inversion des dépendances](02-module/02-dependency-inversion.md)
 - [03 - Injection de dépendance](02-module/03-dependency-injection.md)
 - [04 - Abstraction](02-module/04-abstraction.md)
 - [05 - Data Transfer Object(DTO)](02-module/05-data-transfer-object.md)
