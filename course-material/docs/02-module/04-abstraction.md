@@ -18,8 +18,8 @@ En génie logiciel, dire qu’une **abstraction** (une interface, une classe abs
 
 Une abstraction répond à la question **« Quoi ? »** (Quels services ou comportements le système offre-t-il ?), tandis qu'une implémentation répond à la question **« Comment ? »** (De quelle manière est-ce réalisé techniquement ?).
 
-* **L'abstraction change quand le besoin métier change.** Les règles ou fonctionnalités de haut niveau d'un domaine évoluent relativement lentement.
-* **L'implémentation change quand la technique évolue.** Les bibliothèques, les bases de données, les algorithmes, les optimisations de performance ou les corrections de bugs changent continuellement.
+- **L'abstraction change quand le besoin métier change.** Les règles ou fonctionnalités de haut niveau d'un domaine évoluent relativement lentement.
+- **L'implémentation change quand la technique évolue.** Les bibliothèques, les bases de données, les algorithmes, les optimisations de performance ou les corrections de bugs changent continuellement.
 
 Par exemple, le besoin d'un service de paiement (« *traiter un paiement par carte* ») est une règle métier stable. En revanche, le choix de la solution technique (*passer de Stripe à Paypal, mettre à jour la version du SDK, optimiser les requêtes réseau*) évolue fréquemment.
 
@@ -66,7 +66,7 @@ classDiagram
     ClassC ..> Interface : depends on
 ```
 
-![abstraction_diagram](../assets/abstraction.png)
+![abstraction_diagram](./assets/abstraction.png)
 
 1. **Si vos modules de haut niveau dépendent directement d'une classe concrète :**
 Chaque fois que l'implémentation change ou est remplacée, tout le code appelant risque de devoir être modifié ou réarrangé.

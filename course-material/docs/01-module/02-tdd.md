@@ -35,23 +35,25 @@ Avec le TDD, c’est complètement l’inverse du processus mental typique. Cela
 
 Ainsi, le TDD nous impose un cycle de trois étapes typiques:​
 
-1. On écrit un test qui échoue, ceci est la phase rouge! Le test pourrait ne pas être terminé (ex: erreur de compilation) et c'est ok à cette phase.​
+1. On écrit un test qui échoue, ceci est la phase rouge. Le test pourrait ne pas être terminé (ex: erreur de compilation) et c'est ok à cette phase.​
 
-2. On écrit le minimum de code pour faire passer le test, ceci est la phase verte!​
+2. On écrit le minimum de code pour faire passer le test, ceci est la phase verte.
 
 3. On réusine le code, ceci est la phase bleue! On met le code plus propre et on améliore le design du test.​​
 
 Finalement, on itère à travers ces 3 étapes jusqu’à ce que la tâche soit terminée.​
 
+![Phases TDD](./assets/phases_tdd.png)
+
 ## Pattern Arrange-Act-Assert
 
-Pour ce qui est d'écrire un test à proprement parler, un pattern populaire est celui du Arrange-Act-Assert(AAA), initialement suggéré par Bill Wake en 2001, puis reprise dans le livre populaire de Kent Beck, Test Driven Development By Exemple, en 2002. Essentiellement, le pattern suggère de structurer nos tests en suivant trois phases distinctes:
+Pour ce qui est d'écrire un test à proprement parler, un pattern populaire est celui du Arrange-Act-Assert(AAA), initialement suggéré par Bill Wake en 2001, puis repris dans le livre populaire de Kent Beck, *Test Driven Development By Exemple*, en 2002. Essentiellement, le pattern suggère de structurer nos tests en suivant trois phases distinctes:
 
-1. Arrange: on prépare le code à tester(autrement dit une ou plusieurs pré-conditions, ou l'état initial). Généralement, il s'agit de créer des instances de classes, initialiser des variables, configurer un doublon(mock), etc.
+1. **Arrange**: on prépare le code à tester(autrement dit une ou plusieurs pré-conditions, ou l'état initial). Généralement, il s'agit de créer des instances de classes, initialiser des variables, configurer un doublon(mock), etc.
 
-2. Act: on effectue l'action que l'on veut tester, Généralement, il s'agit de l'appel d'une méthode de classe, préparée dans la phase précédente. Le but est d'exécuter l'action qui produira le résultat désiré à la prochaine phase.
+2. **Act**: on effectue l'action que l'on veut tester, Généralement, il s'agit de l'appel d'une méthode de classe, préparée dans la phase précédente. Le but est d'exécuter l'action qui produira le résultat désiré à la prochaine phase.
 
-3. Assert: on vérifie que le résultat correspond à nos attentes(l'assertion logique). Généralement, on utilise des méthodes d'assertions pour comparer le résultat attendu au résultat réel, donc on parle de vérifier une valeur de retour, de valider que l'état d'un objet a changé, de valider qu'une exception fut levée, etc.
+3. **Assert**: on vérifie que le résultat correspond à nos attentes(l'assertion logique). Généralement, on utilise des méthodes d'assertions pour comparer le résultat attendu au résultat réel. Ainsi,on parle de vérifier une valeur de retour, de valider que l'état d'un objet a changé, de valider qu'une exception fut levée, etc.
 
 Ce pattern améliore grandement la lisibilité et la maintenabilité de nos tests unitaires et complémente le Given-When-Then.
 
