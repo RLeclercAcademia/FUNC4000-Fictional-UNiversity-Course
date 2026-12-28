@@ -5,6 +5,7 @@ Abstraction
 ## Table des matières
 
 - [Pouquoi abstraire?](#pouquoi-abstraire)
+- [Résumé](#résumé)
 
 ## Pouquoi abstraire?
 
@@ -66,7 +67,7 @@ classDiagram
     ClassC ..> Interface : depends on
 ```
 
-![abstraction_diagram](./assets/abstraction.png)
+![Abstraction diagram](./assets/abstraction.png)
 
 1. **Si vos modules de haut niveau dépendent directement d'une classe concrète :**
 Chaque fois que l'implémentation change ou est remplacée, tout le code appelant risque de devoir être modifié ou réarrangé.

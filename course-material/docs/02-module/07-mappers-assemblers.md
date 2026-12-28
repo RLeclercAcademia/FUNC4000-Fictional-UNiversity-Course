@@ -1,14 +1,16 @@
 # Module 2
 
-Mappers
+Les convertisseurs/assembleurs(ou mappers/assemblers).
 
 ## Table des matières
 
 - [Mappers](#mappers)
+- [Assembly Mappers](#assembly-mappers)
+- [Exception Mappers](#exception-mappers)
 
 ## Mappers
 
-L'idée fondamentale avec les ''mappers/convertisseurs'' est le transfert de données pertinentes, en fonction de la couche concernée. Un objet peut être utilisé de diverses manières d'une couche à l'autre. Ses données (son état) ne sont pas forcément utilisées de la même manière dans la couche de présentation (API) vs celle de persistence, par exemple.
+L'idée fondamentale avec les "mappers/convertisseurs" est le transfert de données pertinentes, en fonction de la couche concernée. Un objet peut être utilisé de diverses manières d'une couche à l'autre. Ses données (son état) ne sont pas forcément utilisées de la même manière dans la couche de présentation (API) vs celle de persistence, par exemple.
 
 C'est dans ce contexte que l'usage de Data Transfer Object (DTO) est utile. Un DTO, comme le dit son nom, a comme unique raison d'être le transfert de données(échange/message) inter-couches. Ceci est préférable à l'usage des classes du domaine, car on peut faire un meilleur découpage de notre logique de domaine et celle de présentation. On expose **uniquement** ce que chaque couche a vraiment besoin, respectant ainsi l'encapsulation.
 
@@ -23,9 +25,9 @@ Donc, un mapper:
   - les objets API ne doivent pas traverser la couche domaine : encapsulation/isolement/segmentation/restriction à la couche de présentation
 - On a donc des **classes ''mappers'' distinctes** qui servent à **convertir** un objet en un autre. Ex: convertir un objet Request(API) en un objet correspondant du domaine.
 
-### Assembly Mappers
+## Assembly Mappers
 
-Idée sous-jaçente: utiliser une classe de type mapper pour faire la conversion entre des instances provenant de l'API vers des instances homologues dans le domaine. Dans l'exemple ci-dessous, on a une classe `ProductResponse`de la couche API (output voulu), et une classe `ProductDTO` de la couche domaine (input passé).
+Idée sous-jaçente: utiliser une classe de type mapper pour faire la conversion entre des instances provenant de l'API vers des instances homologues dans le domaine. On fait un "assemblage", d'où le nom "Assembly Mapper" ou simplement "Assembler." Dans l'exemple ci-dessous, on a une classe `ProductResponse`de la couche API (output voulu), et une classe `ProductDTO` de la couche domaine (input passé).
 
 ```Java
 public class ProductAssembler {
@@ -45,13 +47,13 @@ public class ProductAssembler {
 }
 ```
 
-### Exception Mappers
+## Exception Mappers
 
-Une alternative à la gestion d'erreurs par try-catch. Les classes du genre Exception Mappers ajoutent, au niveau de Jersey (couche API), un genre de filet permettant d'attraper les exceptions levées selon leur type. Elles permettent aussi d'alléger le code de nos ressources API en évitant les blocs try-catch. Les exceptions sont attrapées au niveau de l'API directement.
+Une alternative à la gestion d'erreurs par try-catch. Les classes du genre "Exception Mappers" ajoutent, au niveau de la couche API, un genre de filet permettant d'attraper les exceptions levées selon leur type. Elles permettent aussi d'alléger le code de nos ressources API en évitant les blocs try-catch. Les exceptions sont ainsi attrapées au niveau de l'API directement.
 
 Par exemple, une classe `ExceptionMapper` fait la conversion entre un objet de type `Exception` et un objet de type `Response`. **L'exception provient du domaine, et il faut la convertir en objet gérable par la couche API**(ex un objet JSON suite à un HTTP 400) via les mappers d'exceptions.
 
-Pour garder les ressources Jersey simples et cohérentes, notre gestion d'erreurs est centralisée grâce à ces Exception Mappers.
+Pour garder les ressources simples et cohérentes, notre gestion d'erreurs est centralisée grâce à ces Exception Mappers.
 
 - les exceptions sont converties en réponses HTTP via ceux-ci;
 - on évite la gestion d'erreurs par try-catch dans les ressources API (sauf si vraiment requis);
@@ -62,7 +64,7 @@ Les éléments clés dans une classe Exception Mapper sont:
 - l'implémentation de l'interface avec le type générique de l'exception (ex une classe RuntimeException qu'on implémente à notre manière);
 - le type de retour et la signature (un objet Response);
 - le code d'erreur (status code HTTP) correspondant au type de l'exception;
-- le pattern ''builder'' d'objets Response
+- le pattern "builder" d'objets Response
 
 Exemples:
 

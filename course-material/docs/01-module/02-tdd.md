@@ -17,7 +17,7 @@ Le TDD est considéré comme une discipline qui utilise les tests comme outil de
 
 Est-ce qu'on réalise un test unitaire avant d'écrire le code principal ou après? Lorsqu'on écrit les tests unitaires avant le code principal, on fait ce qu'on nomme du Test Driven Development (TDD) (développement piloté par test).
 ​
-Semble contre-intuitif, mais fait plus de sens dans un contexte d'agilité. En effet, lorsqu'on élabore les stories, c'est le moment de définir les critères de succès et les cas d'essais. Ces cas d'essais nous servent de base pour nos tests et c'est ceux-ci qui nous servent à valider nos critères de succès.​
+Semble contre-intuitif, mais fait plus de sens dans un contexte d'agilité. En effet, lorsqu'on élabore les stories, c'est le moment de définir les critères de succès et les cas d'essais. Ces cas d'essais nous servent de base pour nos tests et ce sont ceux-ci qui nous servent à valider nos critères de succès.​
 
 Le processus mental typique d’un développeur:​
 
@@ -25,7 +25,7 @@ Le processus mental typique d’un développeur:​
 
 - Lorsque la fonctionnalité est terminée, généralement on écrit un test pour valider que ce qui a été programmé fonctionne correctement.​
 
-Avec le TDD, c’est complètement l’inverse du processus mental typique. Cela peut sembler de prime abord contre-intuitif mais l’objectif est:​
+Avec le TDD, c’est complètement *l’inverse du processus mental typique*. Cela peut sembler de prime abord contre-intuitif mais l’objectif est:​
 
 - De réfléchir à des morceaux de test ou à des validations que nous devons effectuer avant d’écrire le code;​
 
@@ -73,8 +73,9 @@ public void givenAValidPassword_whenVerifyPassword_thenReturnsTrue() {
 
 Exemple du processus TDD avec une pile.
 
+#### Phase rouge 1
+
 ```Java
-// ** PHASE ROUGE **
 public class StackTest {
 
     @Test
@@ -82,14 +83,21 @@ public class StackTest {
         Stack stack = new Stack();
     }
 }
+```
 
-// ** PHASE VERTE **
+#### Phase verte 1
+
+```Java
 public class Stack {}
+```
 
-// ** PHASE BLEUE **
-// Rien à faire à ce stade-ci
+#### Phase bleue 1
 
-// ** PHASE ROUGE **
+Rien à faire à ce stade-ci.
+
+#### Phase rouge 2
+
+```Java
 public class StackTest {
 
     @Test
@@ -99,19 +107,26 @@ public class StackTest {
         assertTrue(stack.isEmpty());
     }
 }
+```
 
-// ** PHASE VERTE **
+#### Phase verte 2
+
+```Java
 public class Stack {
     
     public boolean isEmpty() {
         return true;
     }
 }
+```
 
-// ** PHASE BLEUE **
-// Rien à faire à ce stade-ci
+#### Phase bleue 2
 
-// ** PHASE ROUGE **
+Rien à faire à ce stade-ci.
+
+#### Phase rouge 3
+
+```Java
 public class StackTest {
 
     @Test
@@ -127,8 +142,11 @@ public class StackTest {
         stack.push(1);
     }
 }
+```
 
-// ** PHASE VERTE **
+#### Phase verte 3
+
+```Java
 public class Stack {
 
     public boolean isEmpty() {
@@ -139,8 +157,11 @@ public class Stack {
 
     }
 }
+```
 
-// ** PHASE BLEUE **
+#### Phase bleue 3
+
+```Java
 public class Stack {
 
     public boolean isEmpty() {
@@ -151,8 +172,11 @@ public class Stack {
         
     }
 }
+```
 
-// ** PHASE ROUGE **
+#### Phase rouge 4
+
+```Java
 public class StackTest {
 
     @Test
@@ -171,8 +195,11 @@ public class StackTest {
         assertFalse(stack.isEmpty());
     }
 }
+```
 
-// ** PHASE VERTE **
+#### Phase verte 4
+
+```Java
 public class Stack {
 
     private boolean empty = true;
@@ -185,7 +212,350 @@ public class Stack {
         empty = false;
     }
 }
+```
 
-// ** PHASE BLEUE **
-// Rien à faire à ce stade-ci.
+#### Phase bleue 4
+
+Rien à faire à ce stade-ci.
+
+#### Phase rouge 5
+
+```Java
+public class StackTest {
+
+    @Test
+    public void stack_withNothing_shouldBeEmpty() {
+        Stack stack = new Stack();
+
+        assertTrue(stack.isEmpty());
+    }
+
+    @Test
+    public void stack_withOneElement_shouldNotBeEmpty() {
+        Stack stack = new Stack();
+        
+        stack.push(1);
+
+        assertFalse(stack.isEmpty());
+    }
+
+    @Test
+    public void stack_withOneElementWhenPop_shoulBeEmpty() {
+        Stack stack = new Stack();
+        
+        stack.push(1);
+        stack.pop();
+
+        assertFalse(stack.isEmpty());
+    }
+}
+```
+
+#### Phase verte 5
+
+```Java
+public class Stack {
+
+    private boolean empty = true;
+
+    public boolean isEmpty() {
+        return true;
+    }
+
+    public void push(int element) { 
+        empty = false;
+    }
+
+    public void pop() {
+
+    }
+}
+```
+
+#### Phase bleue 5
+
+```Java
+@Test
+public void stack_withOneElementWhenPop_shoulBeEmpty() {
+    Stack stack = new Stack();
+    
+    stack.push(1);
+    stack.pop();
+
+    assertFalse(stack.isEmpty());
+}
+```
+
+#### Phase rouge 6
+
+```Java
+public class StackTest {
+
+    @Test
+    public void stack_withNothing_shouldBeEmpty() {
+        Stack stack = new Stack();
+
+        assertTrue(stack.isEmpty());
+    }
+
+    @Test
+    public void stack_withOneElement_shouldNotBeEmpty() {
+        Stack stack = new Stack();
+        
+        stack.push(1);
+
+        assertFalse(stack.isEmpty());
+    }
+
+    @Test
+    public void stack_withOneElementWhenPop_shoulBeEmpty() {
+        Stack stack = new Stack();
+        stack.push(1);
+        
+        stack.pop();
+
+        assertTrue(stack.isEmpty());
+    }
+}
+```
+
+#### Phase verte 6
+
+```Java
+public class Stack {
+
+    private boolean empty = true;
+
+    public boolean isEmpty() {
+        return true;
+    }
+
+    public void push(int element) { 
+        empty = false;
+    }
+
+    public void pop() {
+        empty = true;
+    }
+}
+```
+
+#### Phase bleue 6
+
+Rien à faire à ce stade-ci.
+
+#### Phase rouge 7
+
+```Java
+public class StackTest {
+
+    @Test
+    public void stack_withNothing_shouldBeEmpty() {
+        Stack stack = new Stack();
+
+        assertTrue(stack.isEmpty());
+    }
+
+    @Test
+    public void stack_withOneElement_shouldNotBeEmpty() {
+        Stack stack = new Stack();
+        
+        stack.push(1);
+
+        assertFalse(stack.isEmpty());
+    }
+
+    @Test
+    public void stack_withOneElementWhenPop_shoulBeEmpty() {
+        Stack stack = new Stack();
+        stack.push(1);
+        
+        stack.pop();
+
+        assertTrue(stack.isEmpty());
+    }
+
+    @Test
+    public void stack_withOneElementWhenPop_shoulReturnTheElement() {
+        Stack stack = new Stack();
+        stack.push(10);
+        
+        int returnedElement = stack.pop();
+    }
+}
+```
+
+#### Phase verte 7
+
+```Java
+public class Stack {
+
+    private boolean empty = true;
+
+    public boolean isEmpty() {
+        return true;
+    }
+
+    public void push(int element) { 
+        empty = false;
+    }
+
+    public void pop() {
+        empty = true;
+        return 3431;
+    }
+}
+```
+
+#### Phase bleue 7
+
+Rien à faire à ce stade-ci.
+
+#### Phase rouge 8
+
+```Java
+public class StackTest {
+
+    @Test
+    public void stack_withNothing_shouldBeEmpty() {
+        Stack stack = new Stack();
+
+        assertTrue(stack.isEmpty());
+    }
+
+    @Test
+    public void stack_withOneElement_shouldNotBeEmpty() {
+        Stack stack = new Stack();
+        
+        stack.push(1);
+
+        assertFalse(stack.isEmpty());
+    }
+
+    @Test
+    public void stack_withOneElementWhenPop_shoulBeEmpty() {
+        Stack stack = new Stack();
+        stack.push(1);
+        
+        stack.pop();
+
+        assertTrue(stack.isEmpty());
+    }
+
+    @Test
+    public void stack_withOneElementWhenPop_shoulReturnTheElement() {
+        Stack stack = new Stack();
+        stack.push(10);
+        
+        int returnedElement = stack.pop();
+
+        assertEquals(10, returnedElement);
+    }
+}
+```
+
+#### Phase verte 8
+
+```Java
+public class Stack {
+
+    private boolean empty = true;
+    private int lastElement;
+
+    public boolean isEmpty() {
+        return true;
+    }
+
+    public void push(int element) { 
+        empty = false;
+        lastElement = element;
+    }
+
+    public void pop() {
+        empty = true;
+        return lastElement;
+    }
+}
+```
+
+#### Phase bleue 8
+
+Rien à faire à ce stade-ci.
+
+#### Phase rouge 9
+
+```Java
+public class StackTest {
+
+    @Test
+    public void stack_withNothing_shouldBeEmpty() {
+        Stack stack = new Stack();
+
+        assertTrue(stack.isEmpty());
+    }
+
+    @Test
+    public void stack_withOneElement_shouldNotBeEmpty() {
+        Stack stack = new Stack();
+        
+        stack.push(1);
+
+        assertFalse(stack.isEmpty());
+    }
+
+    @Test
+    public void stack_withOneElementWhenPop_shoulBeEmpty() {
+        Stack stack = new Stack();
+        stack.push(1);
+        
+        stack.pop();
+
+        assertTrue(stack.isEmpty());
+    }
+
+    @Test
+    public void stack_withMultipleElementsWhenPop_shoulReturnElementsInReversedOrder() {
+        Stack stack = new Stack();
+        stack.push(10);
+        stack.push(20);
+        
+        int firstElementReturned = stack.pop();
+        int secondElementReturned = stack.pop();
+
+        assertEquals(20, firstElementReturned);
+        assertEquals(10, secondElementReturned);
+    }
+}
+```
+
+#### Phase verte 9
+
+```Java
+public class Stack {
+
+    private List<Integer> elements = new ArrayList<>();
+
+    public boolean isEmpty() {
+        return elements.isEmpty();
+    }
+
+    public void push(int element) { 
+        elements.add(element);
+    }
+
+    public void pop() {
+        int lastElement = elements.getLast();
+        
+        elements.removeLast();
+        
+        return lastElement;
+    }
+}
+```
+
+#### Phase bleue 9
+
+```Java
+@Test
+public void stackWithTwoElements_whenPopTwice_returnsInReversedOrder() {}
 ```

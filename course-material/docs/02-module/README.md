@@ -1,5 +1,20 @@
-# Module 2
+---
+layout: default
+title: "Module 2"
+---
 
-Le module 2 du cours traitera principalement des sujets suivant: paradigme OO, inversion des dépendances, l'abstraction et la notion de contrat, les doublures et Mockito, les DTO, Assembler, l'injection de dépendance(DI).
+## Sommaire du module
 
-Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+Le module 2 du cours traitera principalement des sujets suivant: paradigme OO, inversion des dépendances(DIP), l'injection de dépendance(DI),l'abstraction et la notion de contrat, les DTO, les mappers et assembler, les doublures et Mockito.
+
+## Dans ce module
+
+- [01 - Paradigme OO](01-oop.md)
+- [02 - Inversion des dépendances](02-dependency-inversion.md)
+- [03 - Injection de dépendance](03-dependency-injection.md)
+- [04 - Cycle de vie des objets](04-object-lifecycle.md)
+- [05 - Abstraction et notion de contrat](05-abstraction.md)
+- [06 - Data Transfer Object](06-data-transfer-object.md)
+- [07 - Mappers et Assemblers](07-mappers-assemblers.md)
+- [08 - Doublures et Mockito](08-test-doubles-mockito.md)
+- [09 - Ressources supplémentaires](09-resources.md)

@@ -1,10 +1,11 @@
 # Module 2
 
-Les doublures
+Les doublures et Mockito
 
 ## Table des matières
 
 - [Tests: les doublures et Mockito](#tests-les-doublures-et-mockito)
+- [Types de doublures](#types-de-doublures)
 
 ## Tests: les doublures et Mockito
 
@@ -16,7 +17,9 @@ Trois raisons d'utiliser des doublures:
 2. Vérifier: vérifier les interactions;
 3. Piloter: piloter ou contextualiser diverses situations;
 
-Quatre types de doublures:
+## Types de doublures
+
+Il y a quatre types de doublures:
 
 1. Dummy: besoin d'un objet pour que la compilation réussisse, mais on n'utilise pas l'objet autrement (ex: un objet passé dans un constructeur);
 

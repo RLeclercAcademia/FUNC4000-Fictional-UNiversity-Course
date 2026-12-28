@@ -6,7 +6,8 @@ Les tests unitaires
 
 - [Qu'est-ce qu'un test unitaire?](#quest-ce-quun-test-unitaire)
 - [Les objectifs des tests unitaires](#les-objectifs-des-tests-unitaires)
-- [Les critères d'un test unitaire](#les-critères-dun-test-unitaire)
+- [Les critères d'un bon test unitaire](#les-critères-dun-bon-test-unitaire)
+- [Convention de nommage](#convention-de-nommage)
 - [Pattern Given-When-Then](#pattern-given-when-then)
 
 ## Qu'est-ce qu'un test unitaire?
@@ -23,7 +24,7 @@ On doit se poser une question bien simple: à quoi sert un test unitaire dans le
 
 - À documenter clairement le comportement d’une classe, c-à-d la manière d'utiliser le contrat offert par ladite classe; c'est ici que le nom donné au test importe en étant explicite et révélateur.​
 
-## Les critères d'un test unitaire
+## Les critères d'un bon test unitaire
 
 Un test unitaire doit respecter certains critères:​
 
@@ -34,6 +35,8 @@ Un test unitaire doit respecter certains critères:​
 - Réalisé en boîte noire, sans connaître l'état ou le comportement d'une autre classe (on se fie juste au contrat de la classe testée).​
 
 - Avoir une seule raison d'échouer : le comportement testé(l'assertion logique)​
+
+## Convention de nommage
 
 Comment nomme-t-on un test? Il y a 3 sections au nom d’un test:​
 
